@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Page-specific styles + the signature "Queue Board"
+   ========================================================================== */
+
+/* ---- Generic grids ------------------------------------------------------ */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .split-2 { grid-template-columns: 1fr; } }
+
+/* ---- Service card (join queue / admin dashboard) ------------------------ */
+.svc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.svc--interactive:hover { border-color: var(--ink-3); box-shadow: var(--sh-2); transform: translateY(-2px); }
+.svc--closed { opacity: 0.72; }
+.svc__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.svc__icon {
+  width: 42px; height: 42px; border-radius: 11px;
+  background: var(--ink); color: var(--signal);
+  display: grid; place-items: center; flex: none;
+}
+.svc__name { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+.svc__desc { color: var(--text-2); font-size: 0.88rem; line-height: 1.45; }
+.svc__meta { display: flex; gap: 18px; flex-wrap: wrap; padding-top: 4px; }
+.svc__metric { display: flex; flex-direction: column; gap: 2px; }
+.svc__metric-num { font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.svc__metric-label { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); }
+.svc__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+
+/* ==========================================================================
+   SIGNATURE: The Queue Board — arrival-board style position display
+   ========================================================================== */
+.board {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sh-2);
+}
+.board::after {
+  /* faint scanline texture, board-like */
+  content: "";
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+.board__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
+.board__service { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: #fff; }
+.board__ticket { font-family: var(--font-mono); font-size: 0.72rem; color: var(--signal); letter-spacing: 0.1em; }
+
+.board__stage { display: flex; align-items: center; gap: 28px; margin-top: 20px; position: relative; z-index: 1; flex-wrap: wrap; }
+.board__pos { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.board__pos-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--on-ink-2); }
+.board__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5.5rem;
+  line-height: 0.9;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(242, 169, 0, 0.35);
+}
+.board__num.tick { animation: tick 0.4s var(--ease); }
+@keyframes tick { 0% { transform: translateY(-8px); opacity: 0.2; } 100% { transform: none; opacity: 1; } }
+.board__of { color: var(--on-ink-2); font-family: var(--font-mono); font-size: 0.9rem; }
+
+.board__wait { display: flex; flex-direction: column; gap: 4px; padding-left: 28px; border-left: 1px solid var(--ink-3); }
+.board__wait-num { font-family: var(--font-display); font-weight: 600; font-size: 2rem; color: #fff; font-variant-numeric: tabular-nums; }
+.board__wait-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--on-ink-2); }
+
+.board__bar { margin-top: 22px; position: relative; z-index: 1; }
+.board__bar-track { height: 8px; border-radius: var(--r-pill); background: var(--ink-3); overflow: hidden; }
+.board__bar-fill { height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--signal), #ffc94d); transition: width 0.6s var(--ease); }
+.board__bar-legend { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--on-ink-2); }
+
+/* The people-ahead rail */
+.rail { display: flex; flex-direction: column; gap: 8px; }
+.rail__item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.rail__item.is-me { border-color: var(--signal); background: var(--signal-tint); box-shadow: 0 0 0 1px var(--signal); }
+.rail__item.is-serving { border-color: var(--st-serving); background: var(--st-serving-bg); }
+.rail__pos { font-family: var(--font-mono); font-weight: 700; width: 28px; text-align: center; color: var(--text-2); }
+.rail__item.is-me .rail__pos { color: var(--signal-ink); }
+.rail__avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; flex: none; }
+.rail__name { font-weight: 500; font-size: 0.9rem; }
+.rail__tag { margin-left: auto; }
+
+/* status timeline on queue-status page */
+.timeline { display: flex; gap: 0; margin-top: 4px; }
+.tl-step { flex: 1; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.tl-step__dot { width: 16px; height: 16px; border-radius: 50%; background: var(--line); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line); z-index: 1; }
+.tl-step.is-done .tl-step__dot { background: var(--st-served); box-shadow: 0 0 0 1px var(--st-served); }
+.tl-step.is-current .tl-step__dot { background: var(--signal); box-shadow: 0 0 0 1px var(--signal); }
+.tl-step__bar { position: absolute; top: 6px; left: 50%; right: -50%; height: 3px; background: var(--line); z-index: 0; }
+.tl-step.is-done .tl-step__bar { background: var(--st-served); }
+.tl-step:last-child .tl-step__bar { display: none; }
+.tl-step__label { font-size: 0.78rem; font-weight: 600; }
+.tl-step__label.is-muted { color: var(--text-3); font-weight: 500; }
+
+/* ---- Admin queue management --------------------------------------------- */
+.queue-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.queue-tab {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: var(--r-pill);
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+.queue-tab:hover { border-color: var(--ink-3); }
+.queue-tab.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.queue-tab__count { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.85; }
+
+/* history outcome dot handled by chips */
+
+/* demo-credentials helper on login */
+.demo-note {
+  margin-top: 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  background: #fff;
+  font-size: 0.82rem;
+}
+.demo-note__title { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.64rem; color: var(--text-3); font-weight: 700; margin-bottom: 8px; }
+.demo-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.demo-row code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); }
+.demo-fill { background: none; border: 0; color: var(--st-waiting); font-weight: 600; cursor: pointer; font-size: 0.78rem; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .board__num { font-size: 4rem; }
+  .board__wait { padding-left: 0; border-left: 0; }
+  .page { padding: 18px; }
+  .topbar { padding: 0 16px; }
+}

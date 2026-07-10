@@ -1,0 +1,68 @@
+/* ==========================================================================
+   QueueSmart design tokens
+   Identity: "arrival board / take-a-number ticket".
+   Ink-navy surfaces, a restrained amber "now serving" signal, mono numerals.
+   Queue status is a state machine — one semantic token set encodes it everywhere.
+   ========================================================================== */
+
+:root {
+  /* --- Core neutrals ------------------------------------------------------ */
+  --ink:        #0F1D2E;   /* primary dark: sidebar, headings, solid buttons  */
+  --ink-2:      #1A2C42;   /* elevated dark surface                           */
+  --ink-3:      #263A54;   /* dark borders / hover on dark                    */
+  --paper:      #F4F5F2;   /* app background (faintly warm)                   */
+  --card:       #FFFFFF;   /* card surface                                    */
+  --line:       #E5E8E3;   /* hairline border on light                        */
+  --line-soft:  #EEF0EC;
+
+  /* --- Text --------------------------------------------------------------- */
+  --text:       #14202E;
+  --text-2:     #4C5A68;   /* secondary                                       */
+  --text-3:     #8593A0;   /* muted / captions                                */
+  --on-ink:     #E9EDF2;   /* text on ink surfaces                            */
+  --on-ink-2:   #9FB0C2;   /* muted text on ink                               */
+
+  /* --- Signal (the one accent) ------------------------------------------- */
+  --signal:     #F2A900;   /* amber — "now serving", position number, active  */
+  --signal-ink: #6A4A00;   /* readable text over amber                        */
+  --signal-tint:#FCEFCF;
+
+  /* --- Semantic queue-state palette (state machine) ---------------------- */
+  --st-waiting:   #4E7BA6;  --st-waiting-bg:  #E8F0F7;
+  --st-almost:    #C67A00;  --st-almost-bg:   #FBEBCB;
+  --st-serving:   #0E8A8A;  --st-serving-bg:  #D7F0EF;
+  --st-served:    #1F9D57;  --st-served-bg:   #DCF3E5;
+  --st-left:      #7A8794;  --st-left-bg:     #ECEFF1;
+  --st-noshow:    #B23A48;  --st-noshow-bg:   #F8E3E5;
+
+  /* --- Priority ----------------------------------------------------------- */
+  --pri-low:    #5B8C6A;  --pri-low-bg:   #E4F1E8;
+  --pri-med:    #B9860B;  --pri-med-bg:   #FBEED0;
+  --pri-high:   #C0413C;  --pri-high-bg:  #F8E1E0;
+
+  /* --- Queue open/closed -------------------------------------------------- */
+  --open:       #1F9D57;
+  --closed:     #B23A48;
+
+  /* --- Type --------------------------------------------------------------- */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* --- Radius / shadow / motion ------------------------------------------ */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  --sh-1: 0 1px 2px rgba(15, 29, 46, 0.06), 0 1px 3px rgba(15, 29, 46, 0.05);
+  --sh-2: 0 4px 14px rgba(15, 29, 46, 0.08);
+  --sh-3: 0 18px 44px rgba(15, 29, 46, 0.18);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* --- Layout metrics ----------------------------------------------------- */
+  --sidebar-w: 256px;
+  --topbar-h: 68px;
+  --page-max: 1120px;
+}
